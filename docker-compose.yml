@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  ca:
+    build: ./ca
+    volumes:
+      - ./certs:/certs
+    networks:
+      - vpn_net
+
+  openvpn_server:
+    build: ./server
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./certs:/certs
+    depends_on:
+      ca:
+        condition: service_completed_successfully
+    networks:
+      - vpn_net
+
+  cliente_norte:
+    build: ./client
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - CLIENT_NAME=cliente_norte
+    volumes:
+      - ./certs:/certs
+    depends_on:
+      - openvpn_server
+    networks:
+      - vpn_net
+
+  cliente_sul:
+    build: ./client
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - CLIENT_NAME=cliente_sul
+    volumes:
+      - ./certs:/certs
+    depends_on:
+      - openvpn_server
+    networks:
+      - vpn_net
+
+  app_norte:
+    build: ./app
+    # Compartilha a interface de rede do cliente_norte para ver o tun0 ip "10.8.0.x"
+    network_mode: "service:cliente_norte"
+    depends_on:
+      - cliente_norte
+    command: ["python", "message_server.py"]
+
+  app_sul:
+    build: ./app
+    # Compartilha a interface de rede do cliente_sul para ver o tun0
+    network_mode: "service:cliente_sul"
+    depends_on:
+      - cliente_sul
+    command: ["python", "message_client.py"]
+
+networks:
+  vpn_net:
+    driver: bridge

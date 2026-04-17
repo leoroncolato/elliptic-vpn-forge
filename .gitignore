@@ -1,0 +1,24 @@
+# Logs e Arquivos de Execucao
+*.log
+execucao_app*.txt
+logs.txt
+log_execucao_professor.txt
+
+# Artefatos do Docker Volume Local
+certs/
+!certs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Outros
+.idea/
+.vscode/
+.DS_Store
