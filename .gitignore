@@ -2,7 +2,6 @@
 *.log
 execucao_app*.txt
 logs.txt
-log_execucao_professor.txt
 
 # Artefatos do Docker Volume Local
 certs/

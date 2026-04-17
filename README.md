@@ -15,7 +15,7 @@ docker compose up --build
 > O Docker instanciará a Autoridade Certificadora primeiro que, em frações de segundos, emitirá os CSRs baseado no IP/nome e colocará no diretório `/certs` junto com a chave privada OpenVPN P-256. Logo em seguida o Servidor é levantado e os clientes estabelecem Handshake.
 > **NOTA sobre as transações Python**: A conexão é feita na lógica "one-shot" de forma automática (Transação única).
 
-## Verificação e Exportação dos Logs para o Professor
+## Verificação e Exportação dos Logs
 Basta observar os logs do console de onde o docker compose foi gerado, em especial as marcações do arquivo python: `app_norte-1` (Servidor) e `app_sul-1` (Cliente) para ver o segredo compartilhado derivado entre o Norte e o Sul que fluíram perfeitamente sobre a Interface VPN `tun0`.
 
 Para gerar o arquivo de Log como evidência que o professor solicitou da entrega e do teste bem estruturado:
